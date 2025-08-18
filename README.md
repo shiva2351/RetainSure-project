@@ -9,7 +9,21 @@ const ProtectedRoute = (props) => {
   return <Route {...props} />;
 };
 
+const handleSubmit = async (e) => {
+    e.preventDefault();
 
+    const response = await fetch("http://localhost:5000/api/data", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name, email }),
+    });
+
+    const result = await response.json();
+    console.log("Server Response:", result);
+    alert(result.message);
+  };
 
 
 
